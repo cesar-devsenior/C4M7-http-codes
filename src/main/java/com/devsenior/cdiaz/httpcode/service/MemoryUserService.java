@@ -78,6 +78,18 @@ public class MemoryUserService implements UserService {
     }
 
     @Override
+    public UserDto update(String username, UserRequest user) {
+
+        var updatedUser = getByUsername(username);
+        updatedUser.setName(user.getName());
+        updatedUser.setUserName(user.getUserName());
+        updatedUser.setEmail(user.getEmail());
+        updatedUser.setPassword(user.getPassword());
+
+        return updatedUser;
+    }
+
+    @Override
     public void delete(String username) {
         var existing = getByUsername(username);
 
