@@ -1,7 +1,9 @@
 package com.devsenior.cdiaz.httpcode.dto;
 
 import java.time.LocalDate;
+import java.util.Set;
 
+import com.devsenior.cdiaz.httpcode.entity.Role;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -28,6 +30,8 @@ public class UserDto {
     private LocalDate hireDate;
 
     private Boolean active;
+
+    private Set<Role> roles;
 
     public String getUserName() {
         return userName;
@@ -75,6 +79,14 @@ public class UserDto {
 
     public void setActive(Boolean active) {
         this.active = active;
+    }
+
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
     }
 
     @Override

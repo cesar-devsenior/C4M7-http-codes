@@ -1,10 +1,14 @@
 package com.devsenior.cdiaz.httpcode.dto;
 
+import java.util.Set;
+
+import com.devsenior.cdiaz.httpcode.entity.Role;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 
 public class UserRequest {
     @NotBlank(message = "El nombre de usuario es obligatorio")
@@ -21,6 +25,9 @@ public class UserRequest {
 
     @JsonAlias({ "nombre", "full_name" })
     private String name;
+
+    @NotEmpty(message = "Los roles son obligatorios")
+    private Set<Role> roles;
 
     public String getUserName() {
         return userName;
@@ -52,6 +59,14 @@ public class UserRequest {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
+
+    public Set<Role> getRoles() {
+        return roles;
     }
 
 }
